@@ -1,0 +1,9 @@
+{
+  "name": "Clínica Taiu",
+  "coined": true,
+  "searched": true,
+  "queries": [
+    { "query": "\"Clínica Novari\"", "result": "No exact match, but close names (Clínica Nova, Fortaleza; Clínica Novu, São Paulo): dropped." },
+    { "query": "\"Clínica Taiu\" saúde", "result": "No clinic with this name in the first results; only the town Taió (SC) and unrelated clinics." }
+  ]
+}
