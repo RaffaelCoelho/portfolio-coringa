@@ -45,23 +45,31 @@
   /* the booking form sits on the alt ground beside the words */
   .form-panel { background: var(--g-alt, var(--surface)); border-radius: var(--r-lg); padding: var(--s-7); }
   @media (max-width: 639px) { .form-panel { padding: var(--s-5); } }
-  /* a split's left column: the words, then a photograph that takes the rest of the column */
-  .side-photo { flex: 1 1 0; min-height: 200px; }
-  @media (min-width: 1024px) { .side-photo { flex: none; aspect-ratio: 3 / 2; } }
-  @media (max-width: 1023px) { .side-photo { flex: none; aspect-ratio: 16 / 9; } }
+  /* sections take their content's height with one even gap between them (no screen-tall sections
+     that leave empty ground under short content); the hero and the photo-chapters moment keep theirs */
+  main > section:not(.hero):not(#consulta), footer.closing {
+    height: auto !important; min-height: 0 !important;
+    padding-block: clamp(64px, 8vw, 112px) !important;
+  }
+  main > section:not(.hero):not(#consulta) > .wrap, footer.closing > .wrap { height: auto !important; }
+  main > section.g2 > .wrap { display: flex !important; flex-direction: column; row-gap: var(--card-gap) !important; }
+  main > section:not(.hero) .fill { flex: none !important; }
+  #especialidades .section-head { margin-bottom: var(--s-6); }
+  #mesmo-endereco { padding-block: clamp(72px, 10vw, 144px) !important; }
+  /* a split's left column: the words, then a photograph */
+  .split-col { display: flex; flex-direction: column; gap: var(--s-6); }
+  .side-photo { flex: none; aspect-ratio: 3 / 2; }
+  #atendimento .frame--fill { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
   #agendar .form { grid-template-columns: minmax(0, 1fr); }
-  /* the tablet: the six specialties stay three a row and fit one screen */
+  /* the tablet: the six specialties stay three a row */
   @media (min-width: 640px) and (max-width: 1023px) {
     #especialidades .grid > .tile.tile { grid-column: auto / span 4; }
-    main > #especialidades.g2 { --h: 1; }
-    main > #especialidades.g2 > .wrap { display: flex; flex-direction: column; row-gap: var(--card-gap); }
+    .side-photo, #atendimento .frame--fill { aspect-ratio: 16 / 9; }
   }
-  /* the phone: taller side photographs, so the FAQ and the booking fill their screens */
-  @media (max-width: 639px) { .side-photo { aspect-ratio: 9 / 16; } #agendar .side-photo, #perguntas .side-photo { aspect-ratio: 3 / 5; } }
-  /* under 1024 the FAQ grid takes its content's height, never less */
-  @media (max-width: 1023px) { #perguntas .grid.fill { flex: none; } }
-  /* the desktop FAQ: its photograph takes the rest of the column, down to the foot of the screen */
-  @media (min-width: 1024px) { #perguntas .side-photo { aspect-ratio: auto; flex: 1 1 0; } }
+  @media (max-width: 639px) {
+    .side-photo, #atendimento .frame--fill { aspect-ratio: 4 / 3; }
+    main > section:not(.hero):not(#consulta), footer.closing { padding-block: 56px !important; }
+  }
 </style>
 </head>
 <body>

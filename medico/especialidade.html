@@ -40,6 +40,10 @@
   .spec-photo { height: 100%; min-height: 420px; }
   .spec-h1 { font: var(--display-weight) clamp(40px, 4.6vw, 64px)/1.04 var(--font-display); letter-spacing: var(--display-tracking-xl); }
   @media (max-width: 1023px) { .spec-photo { height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
+  /* after the first screen, sections take their content's height with one even gap */
+  main > #outras, footer.closing { height: auto !important; min-height: 0 !important; padding-block: clamp(56px, 8vw, 112px) !important; }
+  main > #outras > .wrap, footer.closing > .wrap { height: auto !important; }
+  @media (max-width: 1023px) { main > #especialidade { height: auto !important; min-height: 0 !important; } main > #especialidade .fill { flex: none !important; } }
 </style>
 </head>
 <body>
